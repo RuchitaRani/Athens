@@ -1,0 +1,40 @@
+{
+  "name": "athenas-numeral-systems",
+  "version": "1.2.0",
+  "description": "Interactive learning application exploring global numeral systems",
+  "main": "index.html",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "dev": "python3 -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "build": "echo 'No build process required - pure HTML/CSS/JS'",
+    "deploy": "echo 'Upload files to your web server or use GitHub Pages'"
+  },
+  "keywords": [
+    "education",
+    "mathematics",
+    "linguistics",
+    "numeral-systems",
+    "cultural-learning",
+    "interactive",
+    "web-app",
+    "roman-numerals",
+    "chinese-numerals",
+    "mayan-numerals"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/athenas.git"
+  },
+  "homepage": "https://yourusername.github.io/athenas/",
+  "bugs": {
+    "url": "https://github.com/yourusername/athenas/issues"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}

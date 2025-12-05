@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athenas - Global Numeral Systems Explorer</title>
+    <link rel="stylesheet" href="modern-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand" onclick="showSection('hero')" style="cursor: pointer;">
+                <i class="fas fa-infinity"></i>
+                <span>Athenas</span>
+            </div>
+            <div class="nav-links">
+                <a href="#hero" data-section="hero" class="nav-link active">
+                    <i class="fas fa-home"></i>
+                    Home
+                </a>
+                <a href="#library" data-section="library" class="nav-link">
+                    <i class="fas fa-book"></i>
+                    Library
+                </a>
+                <a href="#converter" data-section="converter" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i>
+                    Converter
+                </a>
+                <a href="#practice" data-section="practice" class="nav-link">
+                    <i class="fas fa-puzzle-piece"></i>
+                    Practice
+                </a>
+                <div class="theme-switcher">
+                    <button class="theme-btn active" data-theme="yellow" onclick="setTheme('yellow')"></button>
+                    <button class="theme-btn" data-theme="green" onclick="setTheme('green')"></button>
+                    <button class="theme-btn" data-theme="blue" onclick="setTheme('blue')"></button>
+                    <button class="theme-btn" data-theme="red" onclick="setTheme('red')"></button>
+                    <button class="theme-btn" data-theme="orange" onclick="setTheme('orange')"></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section active">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Explore the World's</span>
+                    <span class="title-line highlight">Numeral Systems</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Discover how different cultures represent, express, and conceptualize numbers.
+                    Bridge mathematics and linguistics through interactive learning.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showSection('library')">
+                        <i class="fas fa-rocket"></i>
+                        Start Exploring
+                    </button>
+                    <button class="btn btn-secondary" onclick="showSection('practice')">
+                        <i class="fas fa-brain"></i>
+                        Try Puzzles
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">15+</span>
+                        <span class="stat-label">Numeral Systems</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Practice Problems</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Possibilities</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Library Section -->
+        <section id="library" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i>
+                    Numeral Systems Library
+                </h2>
+                <p class="section-subtitle">Explore diverse ways cultures represent numbers</p>
+            </div>
+
+            <div class="systems-grid" id="systemsGrid">
+                <!-- Systems will be populated by JavaScript -->
+            </div>
+
+            <div class="system-modal" id="systemModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3 id="modalTitle"></h3>
+                        <button class="modal-close" onclick="closeModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="modalBody">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Converter Section -->
+        <section id="converter" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-exchange-alt"></i>
+                    Number Converter
+                </h2>
+                <p class="section-subtitle">Convert between Arabic numerals and cultural systems</p>
+            </div>
+
+            <div class="converter-container">
+                <div class="converter-input">
+                    <label for="numberInput">Enter a number:</label>
+                    <input type="number" id="numberInput" placeholder="42" min="0" max="999999">
+                </div>
+
+                <div class="converter-system">
+                    <label for="systemSelect">Choose numeral system:</label>
+                    <select id="systemSelect">
+                        <option value="roman">Roman Numerals</option>
+                        <option value="chinese">Chinese Numerals</option>
+                        <option value="mayan">Mayan Numerals</option>
+                        <option value="babylonian">Babylonian Numerals</option>
+                        <option value="egyptian">Egyptian Hieroglyphs</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary converter-btn" onclick="convertNumber()">
+                    <i class="fas fa-magic"></i>
+                    Convert
+                </button>
+
+                <div class="converter-result" id="converterResult">
+                    <!-- Results will be shown here -->
+                </div>
+
+                <div class="converter-explanation" id="converterExplanation">
+                    <!-- Step-by-step explanation will be shown here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <section id="practice" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-puzzle-piece"></i>
+                    Practice Zone
+                </h2>
+                <p class="section-subtitle">Olympiad-style puzzles and challenges</p>
+            </div>
+
+            <div class="practice-categories">
+                <div class="category-card" onclick="startPractice('pattern')">
+                    <i class="fas fa-search"></i>
+                    <h3>Pattern Recognition</h3>
+                    <p>Identify patterns in numeral sequences</p>
+                    <span class="difficulty easy">Easy</span>
+                </div>
+
+                <div class="category-card" onclick="startPractice('construction')">
+                    <i class="fas fa-building"></i>
+                    <h3>Number Construction</h3>
+                    <p>Build numbers using system rules</p>
+                    <span class="difficulty medium">Medium</span>
+                </div>
+
+                <div class="category-card" onclick="startPractice('olympiad')">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Olympiad Puzzles</h3>
+                    <p>Advanced linguistic-mathematical challenges</p>
+                    <span class="difficulty hard">Hard</span>
+                </div>
+            </div>
+
+            <div class="practice-area" id="practiceArea">
+                <!-- Practice problems will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script-fixed.js"></script>
+</body>
+</html>
